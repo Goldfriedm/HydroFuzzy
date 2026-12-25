@@ -4,20 +4,14 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-**HydroFuzzy** adalah sistem kontrol manajemen air hidroponik cerdas berbasis **Logika Fuzzy** yang mengimplementasikan dua metode inferensi sekaligus — **Mamdani (Centroid Diskrit)** dan **Sugeno Orde-0 (Weighted Average)** — secara *pure Python* tanpa ketergantungan library fuzzy eksternal.
+**HydroFuzzy** adalah sistem kontrol manajemen air hidroponik cerdas berbasis **Logika Fuzzy** yang mengimplementasikan dua model inferensi sekaligus — **Mamdani (Centroid Diskrit)** dan **Sugeno Orde-0 (Weighted Average)** — menggunakan *Python murni* tanpa library fuzzy eksternal (seperti `scikit-fuzzy`).
 
-Proyek ini memetakan **4 parameter sensor lingkungan & tangki** ke **2 parameter kontrol pompa adaptif** menggunakan **81 aturan inferensi lengkap** ($3^4$), dilengkapi pengujian batch CSV, evaluasi perbandingan terhadap kontrol ambang batas kaku (*Crisp Threshold / If-Else*), validasi matematis langkah-per-langkah, ekspor CSV untuk analisis Excel, serta visualisasi grafik.
-
----
-
-## Fitur Utama
-
-- **Mesin Inferensi Pure Python**: Implementasi lengkap fuzzifikasi (fungsi keanggotaan segitiga & trapesium), evaluasi 81 aturan fuzzy, inferensi **Mamdani** (implikasi MIN, agregasi MAX, defuzzifikasi Centroid diskrit), dan **Sugeno Orde-0** (Weighted Average) tanpa library eksternal.
-- **Validasi Domain Input Otomatis**: Memperingatkan dan membatasi (*clamping*) nilai sensor yang keluar dari semesta pembicaraan.
-- **Pengujian Manual & Batch CSV**: Mendukung input tunggal maupun pembacaan dataset CSV secara langsung tanpa `pandas`/`csv`.
-- **Komparasi Crisp Threshold vs. HydroFuzzy**: Menunjukkan transisi halus (*smooth control*) dibanding lonjakan kaku pada kontrol konvensional `if-else`.
-- **Validasi Matematis Rinci**: Menampilkan rincian pembilang ($\sum \alpha_i z_i$ atau $\sum y \cdot \mu(y)$) dan penyebut ($\sum \alpha_i$ atau $\sum \mu(y)$) agar mudah diverifikasi secara manual.
-- **Ekspor CSV & Visualisasi Grafik**: Ekspor kurva fungsi keanggotaan, kurva agregasi, daftar 81 aturan, hasil batch, serta visualisasi kurva MF, defuzzifikasi Mamdani vs. Sugeno, *3D Control Surface*, dan grafik batang skenario.
+Repositori ini memuat:
+1. **Notebook program Google Colab (`.ipynb`)**: [`notebooks/HydroFuzzy_Colab.ipynb`](notebooks/HydroFuzzy_Colab.ipynb)
+2. **Panduan langkah menjalankan program**: dokumen `README.md` ini
+3. **Berkas hasil perhitungan manual Bagian III.B**: [`docs/perhitungan_manual_bagian_IIIB.md`](docs/perhitungan_manual_bagian_IIIB.md)
+4. **File CSV keluaran program yang dipakai pada laporan**: folder [`outputs/`](outputs/)
+5. **Paket Python modular, CLI, dan unit test**: `src/hydrofuzzy/`, `main.py`, dan `tests/`
 
 ---
 
@@ -39,6 +33,8 @@ Proyek ini memetakan **4 parameter sensor lingkungan & tangki** ke **2 parameter
 | `durasi_pengisian` | `0 - 60 detik` | `Tidak_Perlu`, `Singkat`, `Sedang`, `Lama` | `2.5`, `15.0`, `32.5`, `55.0` |
 | `debit_pompa` | `0 - 100 %` | `Mati`, `Pelan`, `Sedang`, `Kencang` | `5.0`, `35.0`, `65.0`, `95.0` |
 
+Basis aturan terdiri atas **81 aturan lengkap** ($3^4$) hasil kombinasi 4 variabel input dengan masing-masing 3 himpunan fuzzy.
+
 ---
 
 ## Struktur Direktori
@@ -46,127 +42,96 @@ Proyek ini memetakan **4 parameter sensor lingkungan & tangki** ke **2 parameter
 ```text
 HydroFuzzy/
 ├── data/
-│   └── sample_hydroponic_dataset.csv   # Contoh dataset pengujian batch (5 skenario)
+│   └── sample_hydroponic_dataset.csv         # Contoh dataset pengujian batch (5 skenario)
+├── docs/
+│   └── perhitungan_manual_bagian_IIIB.md     # Berkas hasil perhitungan manual Bagian III.B (SK1, SK2, SK3)
 ├── notebooks/
-│   └── HydroFuzzy_Colab.ipynb          # Notebook asli Google Colab
+│   └── HydroFuzzy_Colab.ipynb                # Notebook asli Google Colab
+├── outputs/                                  # File CSV keluaran program untuk grafik & laporan
+│   ├── mf_ketinggian_air.csv                 # Kurva MF input ketinggian air (201 titik)
+│   ├── mf_suhu_air.csv                       # Kurva MF input suhu air (201 titik)
+│   ├── mf_suhu_lingkungan.csv                # Kurva MF input suhu lingkungan (201 titik)
+│   ├── mf_kelembapan_udara.csv               # Kurva MF input kelembapan udara (201 titik)
+│   ├── mf_durasi_pengisian.csv               # Kurva MF output durasi pengisian (201 titik)
+│   ├── mf_debit_pompa.csv                    # Kurva MF output debit pompa (201 titik)
+│   ├── agregasi_kasus1_durasi_pengisian.csv  # Kurva agregasi Mamdani durasi (SK2: 54.5, 25, 34, 43.5)
+│   ├── agregasi_kasus1_debit_pompa.csv       # Kurva agregasi Mamdani debit (SK2: 54.5, 25, 34, 43.5)
+│   ├── hasil_batch.csv                       # Hasil ringkas pengujian batch CSV
+│   ├── Hasil_Evaluasi_HydroFuzzy.csv         # Hasil lengkap pengujian batch CSV (+ kategori)
+│   └── aturan_fuzzy_81.csv                   # Daftar lengkap 81 aturan inferensi
 ├── src/
 │   └── hydrofuzzy/
-│       ├── __init__.py                 # Ekspor API publik
-│       ├── engine.py                   # Mesin Mamdani & Sugeno, MF, dan 81 aturan fuzzy
-│       ├── evaluation.py               # Uji manual, batch CSV, crisp vs fuzzy, validasi matematis
-│       ├── exporter.py                 # Ekspor kurva MF, agregasi, hasil batch, dan aturan ke CSV
-│       └── visualization.py            # Grafik kurva MF, defuzzifikasi, 3D surface, dan komparasi
+│       ├── __init__.py                       # Ekspor API publik
+│       ├── engine.py                         # Mesin Mamdani & Sugeno, MF, cek_domain, dan 81 aturan
+│       ├── evaluation.py                     # Uji manual, batch CSV, crisp vs fuzzy, validasi matematis
+│       ├── exporter.py                       # Ekspor kurva MF, agregasi, hasil batch, dan aturan ke CSV
+│       └── visualization.py                  # Grafik kurva MF, defuzzifikasi, 3D surface, dan komparasi
 ├── tests/
-│   └── test_hydrofuzzy.py              # Unit test verifikasi hasil komputasi & ekspor
-├── main.py                             # Entry point CLI
-├── requirements.txt                    # Dependensi opsional (khusus grafik & notebook)
-├── LICENSE                             # Lisensi MIT
+│   └── test_hydrofuzzy.py                    # Unit test verifikasi hasil komputasi & ekspor
+├── main.py                                   # Entry point CLI
+├── requirements.txt                          # Dependensi opsional (khusus grafik & tabel pandas)
+├── LICENSE                                   # Lisensi MIT
 ├── .gitignore
 └── README.md
 ```
 
 ---
 
-## Instalasi
+## Langkah Menjalankan Program
 
-Mesin inti, CLI, pengujian batch CSV, validasi matematis, dan ekspor CSV **tidak memerlukan paket pihak ketiga** (cukup Python 3.10+).
+### A. Menjalankan Notebook di Google Colab (Sesuai Laporan Bagian IV.A)
 
-Jika ingin menggunakan fitur visualisasi grafik (`--plot` / `plot`) atau menjalankan notebook lokal, instal dependensi opsional:
+1. Buka notebook [`notebooks/HydroFuzzy_Colab.ipynb`](notebooks/HydroFuzzy_Colab.ipynb) melalui tombol **Open in Colab** di atas atau unggah file `.ipynb` dari repositori ini ke Google Colab.
+2. Jalankan seluruh sel secara berurutan melalui menu **`Runtime > Run all`**, karena sel **Mesin Utama HydroFuzzy** dan **`cek_domain`** harus dijalankan lebih dahulu sebelum sel pengujian lainnya.
+3. **Pengujian Input Manual**: atur keempat slider (`ketinggian_air`, `suhu_air`, `suhu_lingkungan`, `kelembapan_udara`) pada bagian *1. Pengujian Input Manual*, lalu jalankan selnya untuk melihat derajat keanggotaan, aturan aktif, perbandingan Mamdani vs. Sugeno, serta grafik defuzzifikasi.
+4. **Pengujian Batch dengan Dataset CSV**: unggah file CSV ke panel **Files** di sisi kiri Google Colab dan sesuaikan nama file serta nama kolom pada pemanggilan `uji_dataset_csv(...)` (secara default notebook juga otomatis membuat `sample_hydroponic_dataset.csv`).
+5. **Ekspor CSV**: setelah sel ekspor dijalankan, file CSV keluaran (`mf_*.csv`, `agregasi_*.csv`, `hasil_batch.csv`, `Hasil_Evaluasi_HydroFuzzy.csv`) akan muncul di panel **Files** dan siap diunduh untuk bahan grafik/laporan.
+6. **Reproduksibilitas**: program bersifat sepenuhnya **deterministik** (tidak ada proses acak sehingga *random seed* tidak diperlukan). Angka pada **Bagian III.B** dapat direproduksi persis dengan memasukkan input yang sama — misalnya input Studi Kasus 2 `(54.5, 25.0, 34.0, 43.5)` menghasilkan Durasi Pengisian **40.86 detik** dan Debit Pompa **73.94 %** pada `121` titik sampel (Sugeno: **43.75 detik** dan **80.00 %**).
+
+---
+
+### B. Menjalankan Secara Lokal lewat Python CLI
+
+Mesin inti, pengujian manual, pengujian batch CSV, validasi matematis, perbandingan *crisp threshold*, dan ekspor CSV menggunakan **Pure Python** (tidak membutuhkan instalasi library eksternal, cukup Python 3.10+).
 
 ```bash
-git clone https://github.com/<username>/HydroFuzzy.git
+git clone https://github.com/Goldfriedm/HydroFuzzy.git
 cd HydroFuzzy
+```
+
+*(Opsional)* Jika ingin menjalankan perintah visualisasi grafik (`plot` / `--plot`) atau menampilkan DataFrame di Jupyter lokal:
+
+```bash
 pip install -r requirements.txt
 ```
 
----
-
-## Cara Menjalankan
-
-### 1. Uji Input Manual
+Contoh perintah CLI:
 
 ```bash
+# 1. Uji input manual (contoh Studi Kasus 2 Bagian III.B)
 python main.py manual --level 54.5 --water-temp 25.0 --ambient-temp 34.0 --humidity 43.5
-```
 
-Tambahkan `--plot` untuk menampilkan grafik perbandingan defuzzifikasi Mamdani vs. Sugeno, atau `--save-plot hasil.png` untuk menyimpannya ke file gambar.
-
-### 2. Pengujian Batch dengan Dataset CSV
-
-```bash
+# 2. Pengujian batch dengan dataset CSV contoh
 python main.py batch --csv data/sample_hydroponic_dataset.csv
-```
 
-Dengan ekspor hasil ke CSV:
-
-```bash
-python main.py batch --csv data/sample_hydroponic_dataset.csv --export-csv outputs/Hasil_Evaluasi_HydroFuzzy.csv
-```
-
-### 3. Perbandingan Crisp Threshold (If-Else) vs. HydroFuzzy
-
-```bash
+# 3. Perbandingan Crisp Threshold (If-Else) vs HydroFuzzy (Mamdani & Sugeno)
 python main.py compare-crisp
-```
 
-### 4. Validasi Perhitungan Matematis (Pembilang & Penyebut)
+# 4. Validasi matematis rinci (pembilang & penyebut)
+python main.py validate --level 54.5 --water-temp 25.0 --ambient-temp 34.0 --humidity 43.5 --points 121
 
-```bash
-python main.py validate --level 54.5 --water-temp 25.0 --ambient-temp 34.0 --humidity 43.5
-```
-
-### 5. Ekspor Data Kurva MF, Agregasi, & 81 Aturan ke CSV
-
-```bash
+# 5. Ekspor ulang seluruh file CSV keluaran ke folder outputs/
 python main.py export --output-dir outputs
-```
 
-### 6. Menampilkan Daftar Lengkap 81 Aturan Fuzzy
-
-```bash
+# 6. Tampilkan daftar lengkap 81 aturan fuzzy
 python main.py rules
 ```
 
-### 7. Membuat Grafik Visualisasi (Membutuhkan `matplotlib` & `numpy`)
-
-```bash
-# Kurva seluruh Membership Function (4 input + 2 output)
-python main.py plot --type mf --save-path outputs/mf_all.png --no-show
-
-# Grafik defuzzifikasi Mamdani vs. Sugeno untuk satu kasus
-python main.py plot --type defuzz --level 54.5 --water-temp 25.0 --ambient-temp 34.0 --humidity 43.5
-
-# 3D Control Surface (Mamdani atau Sugeno)
-python main.py plot --type surface --method Mamdani --ambient-temp 27.0 --humidity 65.0
-```
-
 ---
 
-## Contoh Penggunaan sebagai Modul Python
+## Verifikasi & Unit Test
 
-```python
-import sys
-sys.path.insert(0, "src")
-
-from hydrofuzzy import inferensi_mamdani, inferensi_sugeno, bandingkan_mamdani_sugeno
-
-res_m = inferensi_mamdani(54.5, 25.0, 34.0, 43.5)
-res_s = inferensi_sugeno(54.5, 25.0, 34.0, 43.5)
-
-print("Mamdani:", res_m["durasi_pengisian_detik"], "detik |", res_m["debit_pompa_persen"], "%")
-print("Sugeno :", res_s["durasi_pengisian_detik"], "detik |", res_s["debit_pompa_persen"], "%")
-```
-
-Output:
-
-```text
-Mamdani: 40.86 detik | 73.94 %
-Sugeno : 43.75 detik | 80.0 %
-```
-
----
-
-## Menjalankan Unit Test
+Jalankan seluruh pengujian otomatis untuk memastikan kesesuaian dengan hasil perhitungan manual Bagian III.B dan notebook Colab:
 
 ```bash
 python -m unittest discover -s tests -v

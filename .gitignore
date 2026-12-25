@@ -15,15 +15,6 @@ env/
 # Jupyter / Colab checkpoints
 .ipynb_checkpoints/
 
-# Generated outputs & exported files
-outputs/
-*.png
-mf_*.csv
-agregasi_*.csv
-hasil_batch.csv
-Hasil_Evaluasi_HydroFuzzy.csv
-aturan_fuzzy_81.csv
-
 # IDE & OS files
 .vscode/
 .idea/
