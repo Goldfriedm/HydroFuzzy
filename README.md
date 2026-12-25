@@ -6,7 +6,7 @@
 
 **HydroFuzzy** adalah sistem kontrol manajemen air hidroponik cerdas berbasis **Logika Fuzzy** yang mengimplementasikan dua metode inferensi sekaligus — **Mamdani (Centroid Diskrit)** dan **Sugeno Orde-0 (Weighted Average)** — secara *pure Python* tanpa ketergantungan library fuzzy eksternal.
 
-Proyek ini memetakan **4 parameter sensor lingkungan & tangki** ke **2 parameter kontrol pompa adaptif** menggunakan **81 aturan inferensi lengkap** ($3^4$), dilengkapi pengujian batch CSV, evaluasi perbandingan terhadap kontrol ambang batas kaku (*Crisp Threshold / If-Else*), validasi matematis langkah-per-langkah, ekspor CSV untuk analisis Excel, serta visualisasi grafik 2D & 3D.
+Proyek ini memetakan **4 parameter sensor lingkungan & tangki** ke **2 parameter kontrol pompa adaptif** menggunakan **81 aturan inferensi lengkap** ($3^4$), dilengkapi pengujian batch CSV, evaluasi perbandingan terhadap kontrol ambang batas kaku (*Crisp Threshold / If-Else*), validasi matematis langkah-per-langkah, ekspor CSV untuk analisis Excel, serta visualisasi grafik.
 
 ---
 
