@@ -1,0 +1,7 @@
+# Mesin utama HydroFuzzy (engine, evaluasi batch CSV, validasi matematis, ekspor CSV)
+# menggunakan Pure Python (standard library) dan tidak membutuhkan paket eksternal.
+#
+# Paket di bawah ini hanya diperlukan untuk visualisasi grafik dan tabel DataFrame di notebook:
+matplotlib>=3.8.0
+numpy>=1.26.0
+pandas>=2.1.0
