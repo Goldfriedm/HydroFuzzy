@@ -9,9 +9,6 @@
 Repositori ini memuat:
 1. **Notebook program Google Colab (`.ipynb`)**: [`notebooks/HydroFuzzy_Colab.ipynb`](https://bit.ly/3VQPqBC)
 2. **Panduan langkah menjalankan program**: dokumen `README.md` ini
-3. **Berkas hasil perhitungan manual Bagian III.B**: [`docs/perhitungan_manual_bagian_IIIB.md`](docs/perhitungan_manual_bagian_IIIB.md)
-4. **File CSV keluaran program yang dipakai pada laporan**: folder [`outputs/`](outputs/)
-5. **Paket Python modular, CLI, dan unit test**: `src/hydrofuzzy/`, `main.py`, dan `tests/`
 
 ---
 
@@ -81,7 +78,7 @@ HydroFuzzy/
 
 ### A. Menjalankan Notebook di Google Colab (Sesuai Laporan Bagian IV.A)
 
-1. Buka notebook [`notebooks/HydroFuzzy_Colab.ipynb`](notebooks/HydroFuzzy_Colab.ipynb) melalui tombol **Open in Colab** di atas atau unggah file `.ipynb` dari repositori ini ke Google Colab.
+1. Buka notebook [`notebooks/HydroFuzzy_Colab.ipynb`](https://bit.ly/3VQPqBC) melalui tombol **Open in Colab** di atas atau unggah file `.ipynb` dari repositori ini ke Google Colab.
 2. Jalankan seluruh sel secara berurutan melalui menu **`Runtime > Run all`**, karena sel **Mesin Utama HydroFuzzy** dan **`cek_domain`** harus dijalankan lebih dahulu sebelum sel pengujian lainnya.
 3. **Pengujian Input Manual**: atur keempat slider (`ketinggian_air`, `suhu_air`, `suhu_lingkungan`, `kelembapan_udara`) pada bagian *1. Pengujian Input Manual*, lalu jalankan selnya untuk melihat derajat keanggotaan, aturan aktif, perbandingan Mamdani vs. Sugeno, serta grafik defuzzifikasi.
 4. **Pengujian Batch dengan Dataset CSV**: unggah file CSV ke panel **Files** di sisi kiri Google Colab dan sesuaikan nama file serta nama kolom pada pemanggilan `uji_dataset_csv(...)` (secara default notebook juga otomatis membuat `sample_hydroponic_dataset.csv`).
