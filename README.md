@@ -7,7 +7,7 @@
 **HydroFuzzy** adalah sistem kontrol manajemen air hidroponik cerdas berbasis **Logika Fuzzy** yang mengimplementasikan dua model inferensi sekaligus — **Mamdani (Centroid Diskrit)** dan **Sugeno Orde-0 (Weighted Average)** — menggunakan *Python murni* tanpa library fuzzy eksternal (seperti `scikit-fuzzy`).
 
 Repositori ini memuat:
-1. **Notebook program Google Colab (`.ipynb`)**: [`notebooks/HydroFuzzy_Colab.ipynb`](notebooks/HydroFuzzy_Colab.ipynb)
+1. **Notebook program Google Colab (`.ipynb`)**: [`notebooks/HydroFuzzy_Colab.ipynb`]([https://bit.ly/3VQPqBC])
 2. **Panduan langkah menjalankan program**: dokumen `README.md` ini
 3. **Berkas hasil perhitungan manual Bagian III.B**: [`docs/perhitungan_manual_bagian_IIIB.md`](docs/perhitungan_manual_bagian_IIIB.md)
 4. **File CSV keluaran program yang dipakai pada laporan**: folder [`outputs/`](outputs/)
